@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f7f2">
+    <title>HerdHealth — Cattle health screening</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#overview" aria-label="HerdHealth home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M7 13.5 4.5 9l5.2 1.2A10.7 10.7 0 0 1 16 8.5c2.4 0 4.6.7 6.3 1.7L27.5 9 25 13.5a11 11 0 0 1 1 4.5c0 5.2-4.5 9.5-10 9.5S6 23.2 6 18c0-1.6.4-3.1 1-4.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M11 18h.01M21 18h.01M13 22h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span class="brand-name">Herd<span>Health</span></span>
+            </a>
+
+            <div class="nav-label">WORKSPACE</div>
+            <nav class="side-nav" aria-label="Main navigation">
+                <a class="nav-link active" href="#overview">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+                    Overview
+                </a>
+                <a class="nav-link" href="#detection">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M5.99 5.99l2.12 2.12m7.78 7.78 2.12 2.12m0-12.02-2.12 2.12m-7.78 7.78-2.12 2.12"/><circle cx="12" cy="12" r="5.5"/></svg>
+                    New screening
+                </a>
+                <a class="nav-link" href="#history">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16M6.5 7.5V19a1.5 1.5 0 0 0 1.5 1.5h8a1.5 1.5 0 0 0 1.5-1.5V7.5M9 7.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2.5M10 11v5m4-5v5"/></svg>
+                    Screening history
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    <span class="note-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 3.5 14.6 9l5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9L12 3.5Z"/></svg>
+                    </span>
+                    <p><strong>Here for your herd</strong><span>Screen early. Care confidently.</span></p>
+                </div>
+                <div class="sidebar-footer">CATTLE HEALTH SCREENING</div>
+            </div>
+        </aside>
+
+        <main class="main-content" id="overview">
+            <header class="topbar">
+                <div class="breadcrumb"><span>Workspace</span><span class="crumb-divider">/</span><strong>Overview</strong></div>
+                <div class="topbar-status"><span class="status-dot"></span> Screening workspace</div>
+            </header>
+
+            <div class="page-content">
+                <section class="page-heading">
+                    <div>
+                        <div class="eyebrow"><span class="eyebrow-line"></span> HERD HEALTH</div>
+                        <h1>A clearer view of your herd.</h1>
+                        <p>Screen cattle images and videos, then keep every result in one place.</p>
+                    </div>
+                    <a class="primary-button heading-button" href="#detection">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                        Start a screening
+                    </a>
+                </section>
+
+                <section class="stats-grid" aria-label="Screening summary">
+                    <article class="stat-card">
+                        <div class="stat-top"><span class="stat-icon green-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg></span><span class="stat-period">RECENT HISTORY</span></div>
+                        <p class="stat-label">Total screenings</p>
+                        <p class="stat-value" id="total-count">0</p>
+                        <p class="stat-foot">Screenings in your recent history</p>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span class="stat-icon mint-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span class="stat-period">RESULTS</span></div>
+                        <p class="stat-label">Healthy screenings</p>
+                        <p class="stat-value" id="healthy-count">0</p>
+                        <p class="stat-foot">Classified as healthy by the model</p>
+                    </article>
+                    <article class="stat-card stat-card-highlight">
+                        <div class="stat-top"><span class="stat-icon cream-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></span><span class="stat-period">LATEST ACTIVITY</span></div>
+                        <p class="stat-label">Last screening</p>
+                        <p class="stat-value stat-value-date" id="last-screening">—</p>
+                        <p class="stat-foot">Your most recent recorded result</p>
+                    </article>
+                </section>
+
+                <section class="section-heading" id="detection">
+                    <div>
+                        <div class="eyebrow"><span class="eyebrow-line"></span> GET STARTED</div>
+                        <h2>Run a new screening</h2>
+                    </div>
+                    <span class="section-caption">Image or video · JPG, PNG, MP4, AVI, MOV</span>
+                </section>
+
+                <div class="screening-grid">
+                    <section class="panel upload-panel" aria-labelledby="upload-title">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="step-label">01 <span>·</span> UPLOAD</span>
+                                <h3 id="upload-title">Add cattle media</h3>
+                            </div>
+                            <span class="panel-heading-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg>
+                            </span>
+                        </div>
+                        <form id="upload-form">
+                            <input class="visually-hidden-file" type="file" id="file" name="file" accept="image/jpeg,image/png,video/mp4,video/x-msvideo,video/quicktime" required>
+                            <label class="dropzone" id="dropzone" for="file">
+                                <span class="dropzone-art" aria-hidden="true">
+                                    <svg viewBox="0 0 48 48" fill="none"><path d="M24 30V9m0 0-8 8m8-8 8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 28v8a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+                                </span>
+                                <span class="dropzone-title" id="file-name">Drop a file here or <strong>browse</strong></span>
+                                <span class="dropzone-help" id="file-help">Choose a clear image or short video of the animal</span>
+                            </label>
+                            <div class="upload-meta">
+                                <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 17 5v4.7c0 4.1-2.8 6.7-7 8.3-4.2-1.6-7-4.2-7-8.3V5l7-2.5Z"/><path d="m7 9.8 2 2 4-4"/></svg> Your files are processed securely</span>
+                                <span>MAX 100 MB</span>
+                            </div>
+                            <button class="primary-button analyze-button" id="submit-button" type="submit">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/></svg>
+                                Analyze media
+                                <svg class="button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+                            </button>
+                        </form>
+                        <p id="message" class="form-message" role="status" aria-live="polite"></p>
+                        <section id="result" class="result-card hidden" aria-live="polite">
+                            <div class="result-heading">
+                                <span class="result-mark" id="result-mark" aria-hidden="true"></span>
+                                <div><span class="step-label">SCREENING COMPLETE</span><h3>Prediction result</h3></div>
+                            </div>
+                            <div class="result-details">
+                                <div><span>Detected class</span><strong id="disease"></strong></div>
+                                <div><span>Confidence</span><strong id="confidence"></strong></div>
+                            </div>
+                            <p class="notice">AI screening output only. A qualified veterinarian should confirm any diagnosis.</p>
+                        </section>
+                    </section>
+
+                    <aside class="panel guidance-panel">
+                        <span class="step-label">A FEW TIPS</span>
+                        <h3>Get a clearer screening</h3>
+                        <p class="guidance-intro">A good view helps the model assess visible signs.</p>
+                        <ul class="tips-list">
+                            <li><span class="tip-check">01</span><span><strong>Keep the animal in focus</strong><small>Make sure the cattle are clearly visible.</small></span></li>
+                            <li><span class="tip-check">02</span><span><strong>Choose good lighting</strong><small>Natural, even light works best.</small></span></li>
+                            <li><span class="tip-check">03</span><span><strong>Capture visible symptoms</strong><small>Include the area you want assessed.</small></span></li>
+                        </ul>
+                        <div class="guidance-callout">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+                            <p><strong>Not a veterinary diagnosis</strong><span>Use results as a screening aid, not a substitute for professional care.</span></p>
+                        </div>
+                    </aside>
+                </div>
+
+                <section class="history-section" id="history">
+                    <div class="history-heading">
+                        <div>
+                            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR RECORDS</div>
+                            <h2>Recent screenings</h2>
+                            <p>Review your latest AI screening results.</p>
+                        </div>
+                        <span class="record-count" id="record-count">0 records</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>FILE</th><th>MEDIA TYPE</th><th>RESULT</th><th>CONFIDENCE</th><th>DATE</th></tr></thead>
+                            <tbody id="history-body"></tbody>
+                        </table>
+                        <div class="empty-state" id="empty-state">
+                            <span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-13Z"/><path d="M8 9h8m-8 4h8m-8 4h4"/></svg></span>
+                            <strong>No screenings yet</strong>
+                            <span>Your completed screenings will appear here.</span>
+                            <a href="#detection">Start your first screening <span aria-hidden="true">→</span></a>
+                        </div>
+                    </div>
+                    <p class="history-note">Showing the most recent records available.</p>
+                </section>
+
+                <footer class="page-footer">
+                    <span>HerdHealth <span class="footer-dot">·</span> Cattle disease screening</span>
+                    <span>AI-assisted screening for informed care</span>
+                </footer>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

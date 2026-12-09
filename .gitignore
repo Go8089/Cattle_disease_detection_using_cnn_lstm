@@ -1,0 +1,9 @@
+
+venv/
+__pycache__/
+*.pyc
+cattle.db
+uploads/*
+models/*.pth
+.env
+
