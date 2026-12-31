@@ -11,7 +11,7 @@ CLASS_PATH = BASE_DIR / "classes.json"
 DATABASE_PATH = BASE_DIR / "cattle.db"
 
 ALLOWED_EXTENSIONS = {
-    "jpg", "jpeg", "png",
+    "jpg", "jpeg", "png", "webp",
     "mp4", "avi", "mov"
 }
 
